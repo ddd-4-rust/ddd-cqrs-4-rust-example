@@ -7,7 +7,7 @@ use chrono::{DateTime, Utc};
 use ddd_4_rust_core::{
     AggregateVersion, DomainEvent, EntityId, EntityIdPath, Event, EventId, EventType,
 };
-use ddd_4_rust_jackson::AbstractDomainEvent;
+use ddd_4_rust_serde::AbstractDomainEvent;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 

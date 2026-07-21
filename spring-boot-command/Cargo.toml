@@ -9,10 +9,10 @@ description = "Command-side microservice for CQRS example"
 [dependencies]
 cqrs4r-spring-example-shared = { path = "../spring-boot-shared" }
 ddd-4-rust-core = { path = "../../ddd-4-rust/core" }
-ddd-4-rust-jackson = { path = "../../ddd-4-rust/jackson" }
+ddd-4-rust-serde = { path = "../../ddd-4-rust/serde" }
 ddd-4-rust-esc = { path = "../../ddd-4-rust/esc" }
 cqrs-4-rust-core = { path = "../../cqrs-4-rust/core" }
-cqrs-4-rust-jackson = { path = "../../cqrs-4-rust/jackson" }
+cqrs-4-rust-serde = { path = "../../cqrs-4-rust/serde" }
 actix-web = "4"
 actix-rt = "2"
 serde = { version = "1", features = ["derive"] }

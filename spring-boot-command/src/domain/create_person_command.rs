@@ -4,7 +4,7 @@
 
 use cqrs4r_spring_example_shared::{PersonId, PersonName};
 use cqrs_4_rust_core::Command;
-use cqrs_4_rust_jackson::AbstractAggregateCommand;
+use cqrs_4_rust_serde::AbstractAggregateCommand;
 use chrono::{DateTime, Utc};
 use ddd_4_rust_core::{
     AggregateVersion, DomainEvent, EntityId, EntityIdPath, Event, EventId, EventType,
