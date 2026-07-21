@@ -1,0 +1,17 @@
+[package]
+name = "cqrs4r-spring-example-shared"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Shared model for CQRS example: PersonId, PersonName, events"
+
+[dependencies]
+ddd-4-rust-core = { path = "../../ddd-4-rust/core" }
+ddd-4-rust-jackson = { path = "../../ddd-4-rust/jackson" }
+cqrs-4-rust-core = { path = "../../cqrs-4-rust/core" }
+cqrs-4-rust-jackson = { path = "../../cqrs-4-rust/jackson" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
