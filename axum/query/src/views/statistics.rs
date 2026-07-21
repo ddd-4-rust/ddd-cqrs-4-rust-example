@@ -3,7 +3,7 @@
 //! 1:1 translation of `StatisticView`, `StatisticEntity`.
 
 use async_trait::async_trait;
-use cqrs4r_spring_example_shared::{PersonCreatedEvent, PersonDeletedEvent};
+use cqrs4r_axum_example_shared::{PersonCreatedEvent, PersonDeletedEvent};
 use cqrs_4_rust_core::jpa_view::{JpaView, JpaViewError};
 use cqrs_4_rust_core::View;
 use ddd_4_rust_core::event::Event;

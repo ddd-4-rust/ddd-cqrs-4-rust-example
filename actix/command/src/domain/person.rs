@@ -2,7 +2,7 @@
 //!
 //! 1:1 translation of `org.fuin.cqrs4j.example.spring.command.domain.Person`.
 
-use cqrs4r_spring_example_shared::{PersonCreatedEvent, PersonDeletedEvent, PersonId, PersonName};
+use cqrs4r_actix_example_shared::{PersonCreatedEvent, PersonDeletedEvent, PersonId, PersonName};
 use ddd_4_rust_core::abstract_aggregate_root::{AbstractAggregateRoot, ApplyEventHandler};
 use ddd_4_rust_core::domain_event::DomainEvent;
 use ddd_4_rust_core::entity::Entity;

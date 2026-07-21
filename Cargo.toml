@@ -1,9 +1,12 @@
 [workspace]
 resolver = "2"
 members = [
-    "spring-boot-shared",
-    "spring-boot-command",
-    "spring-boot-query",
+    "actix/shared",
+    "actix/command",
+    "actix/query",
+    "axum/shared",
+    "axum/command",
+    "axum/query",
 ]
 
 [workspace.package]

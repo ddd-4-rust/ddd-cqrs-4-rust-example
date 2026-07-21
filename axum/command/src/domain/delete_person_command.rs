@@ -2,7 +2,7 @@
 //!
 //! 1:1 translation of `DeletePersonCommand`.
 
-use cqrs4r_spring_example_shared::PersonId;
+use cqrs4r_axum_example_shared::PersonId;
 use cqrs_4_rust_core::Command;
 use cqrs_4_rust_serde::AbstractAggregateCommand;
 use chrono::{DateTime, Utc};

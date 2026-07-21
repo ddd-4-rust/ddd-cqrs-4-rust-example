@@ -2,7 +2,7 @@
 //!
 //! 1:1 translation of `EventStorePersonRepository extends EventStoreRepository<PersonId, Person>`.
 
-use cqrs4r_spring_example_shared::PersonId;
+use cqrs4r_axum_example_shared::PersonId;
 use ddd_4_rust_core::entity_type::StringBasedEntityType;
 use ddd_4_rust_esc::{EventStore, EventStoreRepository};
 use crate::domain::person::Person;

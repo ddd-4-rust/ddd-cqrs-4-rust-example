@@ -3,7 +3,7 @@
 //! 1:1 translation of `PersonListView`, `PersonListEntry`, `PersonCreatedEventHandler`, `PersonDeletedEventHandler`.
 
 use async_trait::async_trait;
-use cqrs4r_spring_example_shared::{PersonCreatedEvent, PersonDeletedEvent, PersonId};
+use cqrs4r_axum_example_shared::{PersonCreatedEvent, PersonDeletedEvent, PersonId};
 use cqrs_4_rust_core::jpa_event_handler::{JpaEventHandler, JpaEventHandlerError};
 use cqrs_4_rust_core::jpa_view::{JpaView, JpaViewError};
 use cqrs_4_rust_core::View;

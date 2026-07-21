@@ -1,5 +1,5 @@
 [package]
-name = "cqrs4r-spring-example-shared"
+name = "cqrs4r-axum-example-shared"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -7,10 +7,10 @@ authors.workspace = true
 description = "Shared model for CQRS example: PersonId, PersonName, events"
 
 [dependencies]
-ddd-4-rust-core = { path = "../../ddd-4-rust/core" }
-ddd-4-rust-serde = { path = "../../ddd-4-rust/serde" }
-cqrs-4-rust-core = { path = "../../cqrs-4-rust/core" }
-cqrs-4-rust-serde = { path = "../../cqrs-4-rust/serde" }
+ddd-4-rust-core = { path = "../../../ddd-4-rust/core" }
+ddd-4-rust-serde = { path = "../../../ddd-4-rust/serde" }
+cqrs-4-rust-core = { path = "../../../cqrs-4-rust/core" }
+cqrs-4-rust-serde = { path = "../../../cqrs-4-rust/serde" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 chrono = { version = "0.4", features = ["serde"] }

@@ -3,7 +3,7 @@
 //! 1:1 translation of `PersonController`.
 
 use actix_web::{web, HttpResponse, Responder};
-use cqrs4r_spring_example_shared::PersonId;
+use cqrs4r_actix_example_shared::PersonId;
 use crate::domain::create_person_command::CreatePersonCommand;
 use crate::domain::delete_person_command::DeletePersonCommand;
 
