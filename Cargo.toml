@@ -1,16 +1,59 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
-    "actix/shared",
-    "actix/command",
-    "actix/query",
-    "axum/shared",
-    "axum/command",
-    "axum/query",
+    "crates/cqrs4r-example-core",
+    "crates/cqrs4r-example-axum-command",
+    "crates/cqrs4r-example-axum-query",
+    "crates/cqrs4r-example-actix-command",
+    "crates/cqrs4r-example-actix-query",
 ]
 
 [workspace.package]
 version = "0.5.0"
-edition = "2021"
+edition = "2024"
+rust-version = "1.88"
 license = "Apache-2.0"
-authors = ["Michael Schnell"]
+authors = ["Michael Schnell", "hiwepy"]
+repository = "https://github.com/ddd-4-rust/ddd-cqrs-4-rust-example"
+
+[workspace.dependencies]
+# Internal
+cqrs4r-example-core = { version = "=0.5.0", path = "crates/cqrs4r-example-core" }
+cqrs4r-example-axum-command = { version = "=0.5.0", path = "crates/cqrs4r-example-axum-command" }
+cqrs4r-example-axum-query = { version = "=0.5.0", path = "crates/cqrs4r-example-axum-query" }
+cqrs4r-example-actix-command = { version = "=0.5.0", path = "crates/cqrs4r-example-actix-command" }
+cqrs4r-example-actix-query = { version = "=0.5.0", path = "crates/cqrs4r-example-actix-query" }
+
+# Upstream DDD/CQRS
+ddd-4-rust-core = { version = "0.7.0", path = "../ddd-4-rust/crates/core" }
+ddd-4-rust-serde = { version = "0.7.0", path = "../ddd-4-rust/crates/serde" }
+ddd-4-rust-esc = { version = "0.7.0", path = "../ddd-4-rust/crates/esc" }
+ddd-4-rust-test = { version = "0.7.0", path = "../ddd-4-rust/crates/test/support" }
+cqrs-4-rust-core = { version = "0.6.0", path = "../cqrs-4-rust/crates/core" }
+cqrs-4-rust-serde = { version = "0.6.0", path = "../cqrs-4-rust/crates/serialization/serde" }
+cqrs-4-rust-esc = { version = "0.6.0", path = "../cqrs-4-rust/crates/esc" }
+cqrs-4-rust-axum = { version = "0.6.0", path = "../cqrs-4-rust/crates/adapter/axum" }
+cqrs-4-rust-actix = { version = "0.6.0", path = "../cqrs-4-rust/crates/adapter/actix" }
+
+# External (pinned to upstream-compatible versions)
+axum = "0.8.9"
+actix-web = "4.14.0"
+actix-rt = "2"
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "sync", "time", "net", "io-util", "fs"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+chrono = { version = "0.4.45", features = ["serde"] }
+uuid = { version = "1.24.0", features = ["v4", "serde"] }
+async-trait = "0.1.91"
+thiserror = "2.0.19"
+sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "mysql", "chrono", "uuid"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower-http = { version = "0.6", features = ["trace", "cors"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }

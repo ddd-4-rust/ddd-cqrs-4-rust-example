@@ -1,0 +1,33 @@
+[package]
+name = "cqrs4r-example-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Framework-agnostic Person domain: VOs, events, aggregate, commands, repository ports"
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+ddd-4-rust-core = { workspace = true }
+ddd-4-rust-serde = { workspace = true }
+ddd-4-rust-esc = { workspace = true }
+ddd-4-rust-test = { workspace = true }
+cqrs-4-rust-core = { workspace = true }
+cqrs-4-rust-serde = { workspace = true }
+cqrs-4-rust-esc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+
+[lints]
+workspace = true

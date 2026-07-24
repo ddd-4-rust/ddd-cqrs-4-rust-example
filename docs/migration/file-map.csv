@@ -1,0 +1,38 @@
+java_file,rust_file,target_crate,rust_type,capability,status,test_evidence,source_commit,notes
+spring-boot/shared/.../PersonId.java,crates/cqrs4r-example-core/src/person_id.rs,cqrs4r-example-core,PersonId,shared-vo,complete,person_id::tests,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,P0 core
+spring-boot/shared/.../PersonName.java,crates/cqrs4r-example-core/src/person_name.rs,cqrs4r-example-core,PersonName,shared-vo,complete,person_name::tests,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../PersonCreatedEvent.java,crates/cqrs4r-example-core/src/person_created_event.rs,cqrs4r-example-core,PersonCreatedEvent,shared-event,complete,person_created_event::tests,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../PersonDeletedEvent.java,crates/cqrs4r-example-core/src/person_deleted_event.rs,cqrs4r-example-core,PersonDeletedEvent,shared-event,complete,repo roundtrip,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../Config.java,crates/cqrs4r-example-core/src/config.rs,cqrs4r-example-core,Config,config,complete,from_env defaults,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../SharedConfig.java,crates/cqrs4r-example-axum-command/src/main.rs,cqrs4r-example-axum-command,main wiring,di,complete,main.rs Arc assembly,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../SharedJacksonModule.java,crates/cqrs4r-example-core/src/lib.rs,cqrs4r-example-core,serde renames,serde,complete,kebab-case commands,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../GlobalExceptionHandler.java,crates/cqrs4r-example-axum-command/src/error.rs,cqrs4r-example-axum-command,ApiError IntoResponse,http-error,complete,person_controller_it,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/command/.../Person.java,crates/cqrs4r-example-core/src/domain/person.rs,cqrs4r-example-core,Person,aggregate,complete,person::tests,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,delete throws when already deleted
+spring-boot/command/.../PersonRepository.java,crates/cqrs4r-example-core/src/domain/person_repository.rs,cqrs4r-example-core,PersonRepository,port,complete,Repository impl,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/command/.../EventStorePersonRepository.java,crates/cqrs4r-example-core/src/domain/event_store_person_repository.rs,cqrs4r-example-core,EventStorePersonRepository,repo,complete,add_and_read_roundtrip,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,JSON in CommonEvent.data
+spring-boot/command/.../CreatePersonCommand.java,crates/cqrs4r-example-core/src/domain/create_person_command.rs,cqrs4r-example-core,CreatePersonCommand,command,complete,deserializes_demo_json,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/command/.../DeletePersonCommand.java,crates/cqrs4r-example-core/src/domain/delete_person_command.rs,cqrs4r-example-core,DeletePersonCommand,command,complete,deserializes_demo_json,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/command/.../DuplicatePersonNameException.java,crates/cqrs4r-example-core/src/domain/duplicate_person_name_exception.rs,cqrs4r-example-core,DuplicatePersonNameException,error,complete,person::duplicate_name,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,includes other_id
+spring-boot/command/.../PersonController.java,crates/cqrs4r-example-axum-command/src/controller.rs,cqrs4r-example-axum-command,handlers,http-command,complete,person_controller_it,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/command/.../CmdApplication.java,crates/cqrs4r-example-axum-command/src/main.rs,cqrs4r-example-axum-command,main,bin,complete,[[bin]],445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../PersonListEntry.java,crates/cqrs4r-example-core/src/query_store.rs,cqrs4r-example-core,PersonListEntry,read-model,complete,query_store API,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../Person.java,crates/cqrs4r-example-core/src/query_store.rs,cqrs4r-example-core,PersonListEntry,dto,complete,shared DTO,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../PersonCreatedEventHandler.java,crates/cqrs4r-example-axum-query/src/views/person_list.rs,cqrs4r-example-axum-query,apply_person_created,projection,complete,projector loop,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../PersonDeletedEventHandler.java,crates/cqrs4r-example-axum-query/src/views/person_list.rs,cqrs4r-example-axum-query,apply_person_deleted,projection,complete,projector loop,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../PersonListView.java,crates/cqrs4r-example-core/src/person_list_view.rs + axum/actix query main,cqrs4r-example-*,JpaView+ViewManager,view,complete,AxumJpaViewManager/ActixJpaViewManager CRON,
+spring-boot/query/.../PersonListController.java,crates/cqrs4r-example-axum-query/src/controller.rs,cqrs4r-example-axum-query,get_all_persons,http-query,complete,GET /persons,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../StatisticView.java,crates/cqrs4r-example-axum-query/src/views/statistics.rs,cqrs4r-example-axum-query,StatisticView,view,complete,counts via projector,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../QryStatisticController.java,crates/cqrs4r-example-axum-query/src/controller.rs,cqrs4r-example-axum-query,get_statistics,http-query,complete,GET /statistics,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../QryApplication.java,crates/cqrs4r-example-axum-query/src/main.rs,cqrs4r-example-axum-query,main,bin,complete,[[bin]],445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+demo/create-persons.sh,demo/create-persons.sh,demo,script,e2e,complete,demo/run-e2e.sh,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+demo/delete-harry-osborn.sh,demo/delete-harry-osborn.sh,demo,script,e2e,complete,demo/run-e2e.sh,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+docker-compose.yml,docker-compose.yml,infra,compose,infra,complete,EventStoreDB+MariaDB,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,app default=SQLite ES
+spring-boot/command/.../PersonTest.java,crates/cqrs4r-example-core/src/domain/person.rs,cqrs4r-example-core,#[cfg(test)],test,complete,create_and_delete,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../PersonIdTest.java,crates/cqrs4r-example-core/src/person_id.rs,cqrs4r-example-core,#[cfg(test)],test,complete,value_of_roundtrip,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/shared/.../PersonNameTest.java,crates/cqrs4r-example-core/src/person_name.rs,cqrs4r-example-core,#[cfg(test)],test,complete,accepts_valid_name,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/command/.../PersonController.java,crates/cqrs4r-example-actix-command/src/controller.rs,cqrs4r-example-actix-command,handlers,http-command,complete,HTTP only; domain via core,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+spring-boot/query/.../PersonListController.java,crates/cqrs4r-example-actix-query/src/controller.rs,cqrs4r-example-actix-query,handlers,http-query,complete,HTTP only; domain via core,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+quarkus/command/.../PersonResource.java,crates/cqrs4r-example-actix-command/src/controller.rs,cqrs4r-example-actix-command,handlers,http-command,complete,shared-via-core HTTP,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,Java Quarkus broken; Rust actix aligned to axum
+quarkus/shared/.../PersonId.java,crates/cqrs4r-example-core/src/person_id.rs,cqrs4r-example-core,PersonId,shared-vo,complete,shared-via-core,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,multi→one
+quarkus/command/.../Person.java,crates/cqrs4r-example-core/src/domain/person.rs,cqrs4r-example-core,Person,aggregate,complete,shared-via-core,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,
+.github/workflows/ci.yml,.github/workflows/ci.yml,infra,ci,ci,complete,fmt/clippy/test×2,445ae4b6e277fcfc4396f26f1a8d53ede38f312b,

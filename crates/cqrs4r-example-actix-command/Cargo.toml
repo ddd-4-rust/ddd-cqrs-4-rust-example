@@ -1,0 +1,31 @@
+[package]
+name = "cqrs4r-example-actix-command"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Actix-web command-side microservice (Person create/delete)"
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "cqrs4r-example-actix-command"
+path = "src/main.rs"
+
+[dependencies]
+cqrs4r-example-core = { workspace = true }
+ddd-4-rust-core = { workspace = true }
+ddd-4-rust-esc = { workspace = true }
+ddd-4-rust-test = { workspace = true }
+actix-web = { workspace = true }
+actix-rt = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+sqlx = { workspace = true }
+
+[lints]
+workspace = true

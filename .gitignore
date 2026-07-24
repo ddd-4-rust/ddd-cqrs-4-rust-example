@@ -3,3 +3,7 @@
 Cargo.lock
 .idea/
 *.iml
+
+# local sqlite stores
+data/
+

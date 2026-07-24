@@ -1,0 +1,26 @@
+services:
+  eventstore:
+    image: eventstore/eventstore:24.10
+    environment:
+      - EVENTSTORE_CLUSTER_SIZE=1
+      - EVENTSTORE_RUN_PROJECTIONS=All
+      - EVENTSTORE_START_STANDARD_PROJECTIONS=true
+      - EVENTSTORE_INSECURE=true
+      - EVENTSTORE_ENABLE_ATOM_PUB_OVER_HTTP=true
+    ports:
+      - "2113:2113"
+    # Phase F: container present; app default store is SQLite until upstream ESDB adapter lands.
+
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cqrs4j
+      MYSQL_USER: cqrs4j
+      MYSQL_PASSWORD: cqrs4j
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docs/migration/schema-query.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  # Optional: run with SQLITE_* paths on host for local demo without MariaDB.
